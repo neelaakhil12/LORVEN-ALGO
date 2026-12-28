@@ -108,7 +108,7 @@ export function AboutUsPage() {
                     key={i}
                     initial={{ height: 0 }}
                     whileInView={{ height: `${h}%` }}
-                    viewport={{ once: true }}
+                    viewport={{ once: false }}
                     transition={{ delay: 0.08 * i, duration: 0.5 }}
                     className="w-4 rounded-t bg-gradient-to-t from-emerald-700 to-emerald-400"
                   />

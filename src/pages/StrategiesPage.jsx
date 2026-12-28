@@ -164,7 +164,7 @@ export function StrategiesPage() {
                               key={i}
                               initial={{ height: 0 }}
                               whileInView={{ height: `${h}%` }}
-                              viewport={{ once: true }}
+                              viewport={{ once: false }}
                               transition={{ delay: 0.06 * i, duration: 0.45 }}
                               className={`w-1.5 rounded-sm ${
                                 strategy.color === 'mixed' && i % 2 === 1

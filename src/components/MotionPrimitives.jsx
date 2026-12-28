@@ -30,7 +30,7 @@ export function ScrollReveal({
   direction = 'up',
   distance = 32,
   duration = 0.6,
-  once = true,
+  once = false,
 }) {
   const getInitial = () => {
     switch (direction) {
@@ -73,7 +73,7 @@ export function StaggerGrid({ children, className = '', staggerDelay = 0.08 }) {
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: false, amount: 0.1 }}
       variants={{
         hidden: {},
         visible: {
@@ -131,11 +131,14 @@ export function ParallaxSection({ children, className = '', offset = 40 }) {
  */
 export function AnimatedCounter({ target, suffix = '', prefix = '', duration = 1.4 }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.4 });
+  const isInView = useInView(ref, { once: false, amount: 0.35 });
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    if (!isInView) return;
+    if (!isInView) {
+      setCount(0);
+      return;
+    }
     let startTime = null;
     const isFloat = !Number.isInteger(target);
 
