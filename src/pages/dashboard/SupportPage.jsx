@@ -1,10 +1,14 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  Clock,
   Headphones,
+  HelpCircle,
   MessageSquare,
   Plus,
   Send,
+  Ticket,
   X,
 } from 'lucide-react';
 import { INITIAL_TICKETS } from '../../data/mockData';
@@ -18,6 +22,7 @@ const STATUS_BADGE = {
 
 export function SupportPage() {
   const [tickets, setTickets] = useState(INITIAL_TICKETS);
+  const [activeTab, setActiveTab] = useState('My Tickets');
   const [modalOpen, setModalOpen] = useState(false);
   const [subject, setSubject] = useState('');
   const [category, setCategory] = useState('Broker');
@@ -58,8 +63,13 @@ export function SupportPage() {
     setModalOpen(false);
   };
 
+  const shownTickets =
+    activeTab === 'Ticket History'
+      ? tickets.filter((t) => ['Resolved', 'Closed'].includes(t.status))
+      : tickets;
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Support</h1>
@@ -74,7 +84,7 @@ export function SupportPage() {
       </div>
 
       {/* Dark Hero Banner */}
-      <div className="rounded-2xl hero-emerald-bg text-white p-6 flex items-center justify-between gap-4 border border-emerald-500/20">
+      <div className="rounded-2xl hero-emerald-bg text-white p-5 sm:p-6 flex items-center justify-between gap-4 border border-emerald-500/20">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
             <Headphones className="w-6 h-6" />
@@ -90,58 +100,121 @@ export function SupportPage() {
         </div>
       </div>
 
+      {/* Mobile Quick Action Row (matches image copy 38.png) */}
+      <div className="grid grid-cols-2 gap-3 xl:hidden">
+        <button
+          type="button"
+          onClick={() => setModalOpen(true)}
+          className="rounded-full bg-emerald-50 border border-emerald-700/35 py-2.5 px-3 text-xs sm:text-sm font-bold text-emerald-800 inline-flex items-center justify-center gap-1.5"
+        >
+          <Plus className="w-4 h-4" /> Raise New Ticket
+        </button>
+        <a
+          href="#live-chat"
+          className="rounded-full bg-white border border-emerald-900/15 py-2.5 px-3 text-xs sm:text-sm font-bold text-slate-800 inline-flex items-center justify-center gap-1.5"
+        >
+          <MessageSquare className="w-4 h-4 text-emerald-600" /> Live Chat
+        </a>
+      </div>
+
       {/* Tickets + Live Chat */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-        {/* Left: My Tickets */}
+        {/* Left: Tabs + My Tickets */}
         <div className="xl:col-span-7 rounded-2xl bg-white border border-emerald-900/10 shadow-card p-5 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 className="text-base font-extrabold text-slate-900">
-                Your Tickets ({tickets.length})
-              </h3>
-              <p className="text-xs text-slate-500">
-                Facing an issue? Create a ticket and our team will get back to you.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-emerald-700 bg-emerald-50 hover:bg-emerald-700 hover:text-white px-4 py-2 text-xs sm:text-sm font-bold text-emerald-800 transition-colors"
-            >
-              <Plus className="w-4 h-4" /> Raise New Ticket
-            </button>
-          </div>
-
-          <div className="space-y-3">
-            {tickets.map((t) => (
-              <div
+          {/* 3 Tabs (matching images 37 & 38) */}
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+            {[
+              { id: 'My Tickets', label: `My Tickets (${tickets.length})`, icon: Ticket },
+              { id: 'Ticket History', label: 'Ticket History', icon: Clock },
+              { id: 'Help Center', label: 'Help Center (FAQ)', icon: HelpCircle },
+            ].map((t) => (
+              <button
                 key={t.id}
-                className="rounded-xl border border-emerald-900/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-emerald-50/30 transition-colors"
+                type="button"
+                onClick={() => setActiveTab(t.id)}
+                className={`shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition-all ${
+                  activeTab === t.id
+                    ? 'bg-emerald-700 text-white shadow'
+                    : 'bg-[#f6faf7] text-slate-600 hover:text-emerald-700'
+                }`}
               >
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-extrabold text-slate-900">{t.id}</span>
-                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
-                      {t.category}
-                    </span>
-                  </div>
-                  <div className="text-sm font-bold text-slate-900 mt-1">{t.subject}</div>
-                </div>
-                <div className="flex sm:flex-col items-center sm:items-end justify-between gap-1.5 shrink-0">
-                  <span
-                    className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${STATUS_BADGE[t.status]}`}
-                  >
-                    {t.status}
-                  </span>
-                  <span className="text-[11px] text-slate-500">{t.updated}</span>
-                </div>
-              </div>
+                <t.icon className="w-3.5 h-3.5" />
+                {t.label}
+              </button>
             ))}
           </div>
+
+          {activeTab === 'Help Center' ? (
+            <div className="rounded-xl bg-[#f6faf7] border border-emerald-900/10 p-5 text-center space-y-3">
+              <HelpCircle className="w-8 h-8 text-emerald-600 mx-auto" />
+              <div className="text-base font-extrabold text-slate-900">
+                Browse Frequently Asked Questions
+              </div>
+              <p className="text-xs text-slate-600">
+                Find instant answers for Dhan OAuth, strategies, billing and risk settings.
+              </p>
+              <Link
+                to="/resources/faqs"
+                className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-5 py-2 text-xs font-bold text-white"
+              >
+                Open Full FAQ Center →
+              </Link>
+            </div>
+          ) : (
+            <>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 className="text-base font-extrabold text-slate-900">
+                    Your Tickets ({shownTickets.length})
+                  </h3>
+                  <p className="text-xs text-slate-500">
+                    Facing an issue? Create a ticket and our team will get back to you.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setModalOpen(true)}
+                  className="hidden xl:inline-flex items-center gap-1.5 rounded-full border border-emerald-700 bg-emerald-50 hover:bg-emerald-700 hover:text-white px-4 py-2 text-xs sm:text-sm font-bold text-emerald-800 transition-colors"
+                >
+                  <Plus className="w-4 h-4" /> Raise New Ticket
+                </button>
+              </div>
+
+              <div className="space-y-3">
+                {shownTickets.map((t) => (
+                  <div
+                    key={t.id}
+                    className="rounded-xl border border-emerald-900/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-emerald-50/30 transition-colors"
+                  >
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-extrabold text-slate-900">{t.id}</span>
+                        <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">
+                          {t.category}
+                        </span>
+                      </div>
+                      <div className="text-sm font-bold text-slate-900 mt-1">{t.subject}</div>
+                    </div>
+                    <div className="flex sm:flex-col items-center sm:items-end justify-between gap-1.5 shrink-0">
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${STATUS_BADGE[t.status]}`}
+                      >
+                        {t.status}
+                      </span>
+                      <span className="text-[11px] text-slate-500">{t.updated}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
         </div>
 
         {/* Right: Live Chat */}
-        <div className="xl:col-span-5 rounded-2xl bg-white border border-emerald-900/10 shadow-card overflow-hidden flex flex-col">
+        <div
+          id="live-chat"
+          className="xl:col-span-5 rounded-2xl bg-white border border-emerald-900/10 shadow-card overflow-hidden flex flex-col"
+        >
           <div className="p-4 border-b border-slate-100 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center">
@@ -180,7 +253,7 @@ export function SupportPage() {
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
               placeholder="Type your message..."
-              className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#f6faf7] border border-emerald-900/10 text-sm focus:outline-none focus:border-emerald-500"
+              className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#f6faf7] border border-emerald-900/10 text-sm focus:outline-none focus:border-emerald-500"
             />
             <button
               type="submit"

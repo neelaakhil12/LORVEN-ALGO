@@ -164,14 +164,14 @@ export function AdminLoginPage() {
     <div className="min-h-screen w-full max-w-full overflow-x-clip hero-emerald-bg text-white relative flex flex-col">
       <div className="absolute inset-0 trading-grid opacity-30 pointer-events-none" />
 
-      <header className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <header className="hidden lg:flex relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 h-20 items-center justify-between">
         <Link to="/">
           <BrandLogo dark />
         </Link>
       </header>
 
-      <div className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div className="lg:col-span-7 space-y-6">
+      <div className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex items-center justify-center lg:grid lg:grid-cols-12 lg:gap-10">
+        <div className="hidden lg:block lg:col-span-7 space-y-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-950/70 px-4 py-1.5 text-xs font-bold text-emerald-300">
             <ShieldCheck className="w-4 h-4" /> Admin Portal
           </div>
@@ -207,7 +207,7 @@ export function AdminLoginPage() {
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          className="lg:col-span-5"
+          className="w-full max-w-[420px] lg:max-w-none lg:col-span-5"
         >
           <div className="rounded-3xl bg-white text-slate-900 p-7 sm:p-9 shadow-2xl">
             <div className="text-center">

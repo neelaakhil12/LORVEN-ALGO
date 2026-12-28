@@ -35,12 +35,12 @@ export function DashboardHome() {
   const chartData = DASHBOARD_PNL_SERIES[range];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       {/* Welcome Banner (matches images 27 & 28) */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative rounded-2xl hero-emerald-bg text-white p-6 sm:p-7 overflow-hidden border border-emerald-500/20 shadow-lg"
+        className="relative rounded-2xl hero-emerald-bg text-white p-5 sm:p-7 overflow-hidden border border-emerald-500/20 shadow-lg"
       >
         <AnimatedCandlesticks className="absolute right-0 top-0 w-72 opacity-55" />
         <div className="relative z-10">
@@ -52,31 +52,31 @@ export function DashboardHome() {
         </div>
       </motion.div>
 
-      {/* Trading Overview + 4 KPI Cards */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
-        {/* Interactive Area Chart */}
-        <div className="xl:col-span-7 rounded-2xl bg-white border border-emerald-900/10 shadow-card p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <h2 className="text-lg font-extrabold text-slate-900">Trading Overview</h2>
-            <div className="inline-flex rounded-full bg-[#f1f8f3] p-1 border border-emerald-900/10">
-              {['Today', '7 Days', '30 Days'].map((tab) => (
-                <button
-                  key={tab}
-                  type="button"
-                  onClick={() => setRange(tab)}
-                  className={`px-2.5 sm:px-3.5 py-1 rounded-full text-xs font-bold transition-all ${
-                    range === tab
-                      ? 'bg-emerald-700 text-white shadow'
-                      : 'text-slate-600 hover:text-emerald-700'
-                  }`}
-                >
-                  {tab}
-                </button>
-              ))}
-            </div>
+      {/* Unified Trading Overview Card (Desktop: Chart left + 2x2 KPIs right | Mobile: Header + Tabs + 2x2 KPIs matching image 27 & 28) */}
+      <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h2 className="text-lg font-extrabold text-slate-900">Trading Overview</h2>
+          <div className="inline-flex rounded-full bg-[#f1f8f3] p-1 border border-emerald-900/10">
+            {['Today', '7 Days', '30 Days'].map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setRange(tab)}
+                className={`px-2.5 sm:px-3.5 py-1 rounded-full text-xs font-bold transition-all ${
+                  range === tab
+                    ? 'bg-emerald-700 text-white shadow'
+                    : 'text-slate-600 hover:text-emerald-700'
+                }`}
+              >
+                {tab}
+              </button>
+            ))}
           </div>
+        </div>
 
-          <div className="h-56 w-full">
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-center">
+          {/* Interactive Area Chart (Desktop & Tablet) */}
+          <div className="hidden md:block xl:col-span-7 h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={chartData} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
                 <defs>
@@ -112,53 +112,59 @@ export function DashboardHome() {
               </AreaChart>
             </ResponsiveContainer>
           </div>
-        </div>
 
-        {/* 4 KPI Tiles */}
-        <div className="xl:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
-          <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-3 sm:p-4 flex flex-col justify-between min-w-0">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <Wallet className="w-4 h-4 sm:w-5 sm:h-5" />
+          {/* 4 KPI Tiles */}
+          <div className="xl:col-span-5 grid grid-cols-2 gap-3 sm:gap-3.5">
+            <div className="rounded-xl bg-[#f4fbf6] border border-emerald-100 p-3 sm:p-4 flex flex-col justify-between min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-white text-emerald-600 flex items-center justify-center shadow-sm">
+                <Wallet className="w-4 h-4 sm:w-5 sm:h-5" />
+              </div>
+              <div className="mt-2.5 min-w-0">
+                <div className="text-[11px] sm:text-xs font-semibold text-slate-500">
+                  Today&apos;s P&amp;L
+                </div>
+                <div className="text-base sm:text-xl font-extrabold text-emerald-700 mt-0.5 truncate">
+                  +₹18,420
+                </div>
+                <span className="inline-block mt-1 rounded-full bg-emerald-100/80 px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-emerald-800">
+                  ↑ +2.86%
+                </span>
+              </div>
             </div>
-            <div className="mt-3 min-w-0">
-              <div className="text-[11px] sm:text-xs font-semibold text-slate-500">Today&apos;s P&amp;L</div>
-              <div className="text-base sm:text-xl font-extrabold text-emerald-700 mt-0.5 truncate">+₹18,420</div>
-              <span className="inline-block mt-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-emerald-700">
-                ↑ +2.86%
-              </span>
-            </div>
-          </div>
 
-          <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-3 sm:p-4 flex flex-col justify-between min-w-0">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <BarChart3 className="w-4 h-4 sm:w-5 sm:h-5" />
+            <div className="rounded-xl bg-[#f4fbf6] border border-emerald-100 p-3 sm:p-4 flex flex-col justify-between min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-white text-emerald-600 flex items-center justify-center shadow-sm">
+                <BarChart3 className="w-4 h-4 sm:w-5 sm:h-5" />
+              </div>
+              <div className="mt-2.5 min-w-0">
+                <div className="text-[11px] sm:text-xs font-semibold text-slate-500">Total P&amp;L</div>
+                <div className="text-base sm:text-xl font-extrabold text-emerald-700 mt-0.5 truncate">
+                  +₹1,24,360
+                </div>
+                <span className="inline-block mt-1 rounded-full bg-emerald-100/80 px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-emerald-800">
+                  ↑ +12.40%
+                </span>
+              </div>
             </div>
-            <div className="mt-3 min-w-0">
-              <div className="text-[11px] sm:text-xs font-semibold text-slate-500">Total P&amp;L</div>
-              <div className="text-base sm:text-xl font-extrabold text-emerald-700 mt-0.5 truncate">+₹1,24,360</div>
-              <span className="inline-block mt-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-emerald-700">
-                ↑ +12.40%
-              </span>
-            </div>
-          </div>
 
-          <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-3 sm:p-4 flex flex-col justify-between min-w-0">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <RefreshCw className="w-4 h-4 sm:w-5 sm:h-5" />
+            <div className="rounded-xl bg-[#f4fbf6] border border-emerald-100 p-3 sm:p-4 flex flex-col justify-between min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-white text-emerald-600 flex items-center justify-center shadow-sm">
+                <RefreshCw className="w-4 h-4 sm:w-5 sm:h-5" />
+              </div>
+              <div className="mt-2.5 min-w-0">
+                <div className="text-[11px] sm:text-xs font-semibold text-slate-500">Total Trades</div>
+                <div className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">128</div>
+              </div>
             </div>
-            <div className="mt-3 min-w-0">
-              <div className="text-[11px] sm:text-xs font-semibold text-slate-500">Total Trades</div>
-              <div className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">128</div>
-            </div>
-          </div>
 
-          <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-3 sm:p-4 flex flex-col justify-between min-w-0">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <Trophy className="w-4 h-4 sm:w-5 sm:h-5" />
-            </div>
-            <div className="mt-3 min-w-0">
-              <div className="text-[11px] sm:text-xs font-semibold text-slate-500">Win Rate</div>
-              <div className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">78.1%</div>
+            <div className="rounded-xl bg-[#f4fbf6] border border-emerald-100 p-3 sm:p-4 flex flex-col justify-between min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-white text-emerald-600 flex items-center justify-center shadow-sm">
+                <Trophy className="w-4 h-4 sm:w-5 sm:h-5" />
+              </div>
+              <div className="mt-2.5 min-w-0">
+                <div className="text-[11px] sm:text-xs font-semibold text-slate-500">Win Rate</div>
+                <div className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">78.1%</div>
+              </div>
             </div>
           </div>
         </div>
@@ -170,7 +176,7 @@ export function DashboardHome() {
           <h3 className="text-base font-extrabold text-slate-900 mb-3">Subscription Details</h3>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                 <Gem className="w-6 h-6" />
               </div>
               <div>
@@ -205,7 +211,12 @@ export function DashboardHome() {
       {/* Connected Broker */}
       <ScrollReveal>
         <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-5">
-          <h3 className="text-base font-extrabold text-slate-900 mb-3">Connected Broker</h3>
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="text-base font-extrabold text-slate-900">Connected Broker</h3>
+            <span className="sm:hidden inline-flex items-center gap-1 rounded-full bg-emerald-600 text-white px-3 py-0.5 text-[11px] font-bold">
+              <CheckCircle2 className="w-3 h-3" /> Connected
+            </span>
+          </div>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
               <DhanBadge size="md" />
@@ -215,7 +226,7 @@ export function DashboardHome() {
               </div>
             </div>
 
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1 text-xs font-bold text-emerald-700 w-fit">
+            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1 text-xs font-bold text-emerald-700 w-fit">
               <CheckCircle2 className="w-3.5 h-3.5" /> Connected
             </span>
 
@@ -229,8 +240,8 @@ export function DashboardHome() {
         </div>
       </ScrollReveal>
 
-      {/* Quick Nav Row (Orders, Payment History, Support, Settings) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Desktop Quick Nav Row (matching image 28; mobile puts these in Profile -> Quick Links matching image 27) */}
+      <div className="hidden lg:grid grid-cols-4 gap-4">
         {[
           { label: 'Orders', desc: 'View & manage strategy orders', path: '/dashboard/orders', icon: ClipboardList },
           { label: 'Payment History', desc: 'Invoices & past payments', path: '/dashboard/payments', icon: Receipt },

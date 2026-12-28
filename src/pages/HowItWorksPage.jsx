@@ -291,7 +291,7 @@ export function HowItWorksPage() {
             </p>
           </ScrollReveal>
 
-          <StaggerGrid className="mt-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <StaggerGrid className="mt-9 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
             {WHY_CARDS.map((card) => (
               <StaggerItem key={card.title}>
                 <motion.div

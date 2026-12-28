@@ -225,7 +225,7 @@ export function HomePage() {
             </p>
           </ScrollReveal>
 
-          <StaggerGrid className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 relative">
+          <StaggerGrid className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 relative">
             {STEPS.map((step, idx) => (
               <StaggerItem key={step.num}>
                 <motion.div
@@ -366,7 +366,7 @@ export function HomePage() {
             </div>
             <Link
               to="/dashboard"
-              className="shrink-0 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-400 to-green-400 hover:from-emerald-300 hover:to-green-300 px-7 py-3.5 text-sm sm:text-base font-bold text-[#042411] shadow-lg shadow-emerald-500/30 transition-transform hover:-translate-y-0.5"
+              className="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-400 to-green-400 hover:from-emerald-300 hover:to-green-300 px-7 py-3.5 text-sm sm:text-base font-bold text-[#042411] shadow-lg shadow-emerald-500/30 transition-transform hover:-translate-y-0.5"
             >
               Get Started Now
               <ArrowRight className="w-4 h-4" />

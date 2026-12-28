@@ -226,6 +226,14 @@ export function PricingPage() {
             })}
           </StaggerGrid>
 
+          {/* Dhan Account Requirement Note (matches mobile pricing image 9) */}
+          <ScrollReveal className="mt-6">
+            <div className="rounded-2xl bg-emerald-50/80 border border-emerald-200 px-5 py-3.5 text-center text-xs sm:text-sm font-semibold text-emerald-900">
+              ⓘ <span className="font-extrabold">Note:</span> A valid Dhan trading account is
+              required to use Lorven.
+            </div>
+          </ScrollReveal>
+
           {/* PLAN COMPARISON TABLE */}
           <ScrollReveal className="mt-16">
             <h3 className="text-2xl font-extrabold text-slate-900 mb-5">Plan Comparison</h3>
