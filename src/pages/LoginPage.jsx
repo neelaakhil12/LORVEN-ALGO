@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import {
   ArrowRight,
   BarChart3,
-  ExternalLink,
   Eye,
   EyeOff,
   Lock,
@@ -13,14 +12,37 @@ import {
   Users,
   Zap,
 } from 'lucide-react';
-import { BrandLogo, DhanBadge } from '../components/BrandLogo';
+import { BrandLogo } from '../components/BrandLogo';
 import { AnimatedCandlesticks } from '../components/MotionPrimitives';
 import { EmeraldBullVisual } from '../components/TradingMockups';
 
+function GoogleIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0" aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+      />
+    </svg>
+  );
+}
+
 export function LoginPage() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState('srilatha@lorvenalgo.com');
-  const [password, setPassword] = useState('••••••••••••');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPwd, setShowPwd] = useState(false);
 
   const handleSubmit = (e) => {
@@ -29,16 +51,20 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen hero-emerald-bg text-white relative overflow-hidden flex flex-col">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip hero-emerald-bg text-white relative flex flex-col">
       <div className="absolute inset-0 trading-grid opacity-30 pointer-events-none" />
-      <AnimatedCandlesticks className="absolute left-1/3 bottom-0 w-96 opacity-35" />
 
-      {/* Top Mini Navbar */}
-      <header className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      {/* Top & bottom glowing emerald waves (matches mobile login screenshot) */}
+      <div className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-emerald-400/25 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-emerald-500/25 blur-3xl" />
+      <AnimatedCandlesticks className="hidden lg:block absolute left-1/3 bottom-0 w-96 opacity-35" />
+
+      {/* Desktop Top Mini Navbar (hidden on mobile so login card opens immediately first) */}
+      <header className="hidden lg:flex relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 h-20 items-center justify-between">
         <Link to="/">
           <BrandLogo dark />
         </Link>
-        <div className="hidden md:flex items-center gap-6 text-sm font-semibold text-emerald-100/80">
+        <div className="flex items-center gap-6 text-sm font-semibold text-emerald-100/80">
           <Link to="/" className="hover:text-emerald-300">Home</Link>
           <Link to="/how-it-works" className="hover:text-emerald-300">How It Works</Link>
           <Link to="/strategies" className="hover:text-emerald-300">Strategies</Link>
@@ -53,24 +79,24 @@ export function LoginPage() {
         </Link>
       </header>
 
-      {/* Main Split Content */}
-      <div className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        {/* Left Branding */}
-        <div className="lg:col-span-7 space-y-6">
+      {/* Main Content — Mobile opens straight to centered card; Desktop shows split screen */}
+      <div className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex items-center justify-center lg:grid lg:grid-cols-12 lg:gap-10">
+        {/* Left Branding (Desktop only) */}
+        <div className="hidden lg:block lg:col-span-7 space-y-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-950/70 px-4 py-1.5 text-xs font-semibold text-emerald-200">
             <Zap className="w-3.5 h-3.5 text-emerald-400 fill-emerald-400" />
             Automated • Smart • Disciplined
           </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight">
+          <h1 className="text-4xl xl:text-5xl font-extrabold leading-tight">
             Trade Smarter with <span className="text-emerald-400">Algorithmic Trading</span>
           </h1>
-          <p className="text-sm sm:text-base text-emerald-100/80 max-w-lg">
+          <p className="text-base text-emerald-100/80 max-w-lg">
             Automate, manage and grow your trades with proven strategies and seamless Dhan
             integration.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-            <div className="sm:col-span-6 space-y-4">
+          <div className="grid grid-cols-12 gap-6 items-center">
+            <div className="col-span-6 space-y-4">
               {[
                 { title: 'Automated Trading', desc: 'Rule-based, disciplined execution', icon: Zap },
                 { title: 'Proven Strategies', desc: 'Tested and optimized for results', icon: BarChart3 },
@@ -87,13 +113,12 @@ export function LoginPage() {
                 </div>
               ))}
             </div>
-            <div className="sm:col-span-6">
-              <EmeraldBullVisual className="w-full h-48 sm:h-56" />
+            <div className="col-span-6">
+              <EmeraldBullVisual className="w-full h-56" />
             </div>
           </div>
 
-          {/* Bottom 4 Metrics */}
-          <div className="rounded-2xl glass-dark-card p-4 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+          <div className="rounded-2xl glass-dark-card p-4 grid grid-cols-4 gap-4 text-xs">
             <div className="flex items-center gap-2">
               <Users className="w-4 h-4 text-emerald-400" />
               <div>
@@ -125,24 +150,29 @@ export function LoginPage() {
           </div>
         </div>
 
-        {/* Right White Login Card */}
+        {/* White Login Card (First & centered on Mobile; Right side on Desktop) */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="lg:col-span-5"
+          initial={{ opacity: 0, y: 20, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.45 }}
+          className="w-full max-w-[420px] lg:max-w-none lg:col-span-5"
         >
-          <div className="rounded-3xl bg-white text-slate-900 p-7 sm:p-9 shadow-2xl">
+          <div className="rounded-[28px] bg-white text-slate-900 px-6 py-8 sm:p-9 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
             <div className="text-center">
-              <BrandLogo className="mx-auto" />
-              <h2 className="mt-5 text-2xl font-extrabold text-slate-900">Welcome Back</h2>
-              <p className="mt-1 text-xs sm:text-sm text-slate-500">
+              <Link to="/" className="inline-block">
+                <BrandLogo className="mx-auto" />
+              </Link>
+              <h2 className="mt-5 text-2xl sm:text-3xl font-extrabold text-slate-900">
+                Welcome Back
+              </h2>
+              <p className="mt-1.5 text-xs sm:text-sm text-slate-500 max-w-[270px] mx-auto leading-relaxed">
                 Login to your account and continue your trading journey.
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                <label className="block text-xs font-extrabold text-slate-800 mb-1.5">
                   Email Address
                 </label>
                 <div className="relative">
@@ -153,15 +183,18 @@ export function LoginPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email"
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-600"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300/90 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-700"
                   />
                 </div>
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-xs font-bold text-slate-700">Password</label>
-                  <button type="button" className="text-xs font-bold text-emerald-700 hover:underline">
+                  <label className="text-xs font-extrabold text-slate-800">Password</label>
+                  <button
+                    type="button"
+                    className="text-xs font-bold text-emerald-700 hover:underline"
+                  >
                     Forgot Password?
                   </button>
                 </div>
@@ -173,50 +206,54 @@ export function LoginPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
-                    className="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-600"
+                    className="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-300/90 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-700"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPwd((v) => !v)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                    aria-label="Toggle password visibility"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700"
                   >
                     {showPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
 
-              <label className="flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer">
-                <input type="checkbox" defaultChecked className="accent-emerald-600 rounded" />
+              <label className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-slate-700 cursor-pointer">
+                <input
+                  type="checkbox"
+                  defaultChecked
+                  className="w-4 h-4 accent-emerald-700 rounded"
+                />
                 Remember me
               </label>
 
               <button
                 type="submit"
-                className="w-full rounded-full bg-gradient-to-r from-emerald-700 to-green-600 hover:from-emerald-800 hover:to-green-700 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition-all"
+                className="w-full rounded-full bg-gradient-to-r from-[#0b7a1f] to-[#086619] hover:from-emerald-800 hover:to-green-800 py-3.5 text-sm sm:text-base font-bold text-white shadow-lg shadow-emerald-800/25 flex items-center justify-center gap-2 transition-all"
               >
                 Login <ArrowRight className="w-4 h-4" />
               </button>
 
               <div className="relative flex items-center py-1">
                 <div className="flex-grow border-t border-slate-200" />
-                <span className="mx-3 text-xs text-slate-400">or</span>
+                <span className="mx-3 text-xs font-medium text-slate-500">or</span>
                 <div className="flex-grow border-t border-slate-200" />
               </div>
 
               <button
                 type="button"
                 onClick={() => navigate('/dashboard')}
-                className="w-full rounded-full border border-slate-200 hover:bg-emerald-50 py-3 text-sm font-bold text-slate-800 flex items-center justify-center gap-2.5 transition-colors"
+                className="w-full rounded-full border border-slate-300 hover:bg-slate-50 py-3 text-sm font-bold text-slate-800 flex items-center justify-center gap-2.5 transition-colors"
               >
-                <DhanBadge size="sm" />
-                Login with Dhan
-                <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+                <GoogleIcon />
+                Sign in with Google
               </button>
             </form>
 
-            <p className="mt-6 text-center text-xs text-slate-500">
+            <p className="mt-6 text-center text-xs sm:text-sm text-slate-600">
               Don&apos;t have an account?{' '}
-              <Link to="/pricing" className="font-bold text-emerald-700 hover:underline">
+              <Link to="/pricing" className="font-extrabold text-emerald-700 hover:underline">
                 Get Started
               </Link>
             </p>
