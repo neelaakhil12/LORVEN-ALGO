@@ -51,13 +51,14 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip hero-emerald-bg text-white relative flex flex-col">
-      <div className="absolute inset-0 trading-grid opacity-30 pointer-events-none" />
-
-      {/* Top & bottom glowing emerald waves (matches mobile login screenshot) */}
-      <div className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-emerald-400/25 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-emerald-500/25 blur-3xl" />
-      <AnimatedCandlesticks className="hidden lg:block absolute left-1/3 bottom-0 w-96 opacity-35" />
+    <div className="h-[100dvh] w-full max-w-full overflow-x-hidden overflow-y-auto overscroll-none hero-emerald-bg text-white relative flex flex-col">
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 trading-grid opacity-30" />
+        {/* Top & bottom glowing emerald waves (matches mobile login screenshot) */}
+        <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-emerald-400/25 blur-3xl" />
+        <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-emerald-500/25 blur-3xl" />
+        <AnimatedCandlesticks className="hidden lg:block absolute left-1/3 bottom-0 w-96 opacity-35" />
+      </div>
 
       {/* Desktop Top Mini Navbar (hidden on mobile so login card opens immediately first) */}
       <header className="hidden lg:flex relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 h-20 items-center justify-between">
@@ -79,8 +80,8 @@ export function LoginPage() {
         </Link>
       </header>
 
-      {/* Main Content — Mobile opens straight to centered card; Desktop shows split screen */}
-      <div className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex items-center justify-center lg:grid lg:grid-cols-12 lg:gap-10">
+      {/* Main Content — Mobile fits cleanly in 100dvh (scrolls only when keyboard opens); Desktop shows split screen */}
+      <div className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex items-center justify-center lg:grid lg:grid-cols-12 lg:gap-10">
         {/* Left Branding (Desktop only) */}
         <div className="hidden lg:block lg:col-span-7 space-y-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-950/70 px-4 py-1.5 text-xs font-semibold text-emerald-200">
@@ -157,20 +158,20 @@ export function LoginPage() {
           transition={{ duration: 0.45 }}
           className="w-full max-w-[420px] lg:max-w-none lg:col-span-5"
         >
-          <div className="rounded-[28px] bg-white text-slate-900 px-6 py-8 sm:p-9 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+          <div className="rounded-[26px] bg-white text-slate-900 px-5 py-6 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
             <div className="text-center">
               <Link to="/" className="inline-block">
                 <BrandLogo className="mx-auto" />
               </Link>
-              <h2 className="mt-5 text-2xl sm:text-3xl font-extrabold text-slate-900">
+              <h2 className="mt-3.5 sm:mt-5 text-2xl sm:text-3xl font-extrabold text-slate-900">
                 Welcome Back
               </h2>
-              <p className="mt-1.5 text-xs sm:text-sm text-slate-500 max-w-[270px] mx-auto leading-relaxed">
+              <p className="mt-1 text-xs sm:text-sm text-slate-500 max-w-[270px] mx-auto leading-snug">
                 Login to your account and continue your trading journey.
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            <form onSubmit={handleSubmit} className="mt-5 sm:mt-6 space-y-3.5 sm:space-y-4">
               <div>
                 <label className="block text-xs font-extrabold text-slate-800 mb-1.5">
                   Email Address
