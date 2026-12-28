@@ -48,7 +48,7 @@ export function ConnectBrokerPage() {
         <div className="lg:col-span-6 space-y-5">
           <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-5">
             <h3 className="text-base font-extrabold text-slate-900 mb-4">Supported Broker</h3>
-            <div className="flex items-start justify-between gap-3">
+            <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="flex items-center gap-3.5">
                 <DhanBadge size="lg" />
                 <div>
@@ -66,7 +66,7 @@ export function ConnectBrokerPage() {
 
           <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-5">
             <h3 className="text-base font-extrabold text-slate-900 mb-4">Connection Status</h3>
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3.5">
                 <DhanBadge size="md" />
                 <div>
@@ -86,7 +86,7 @@ export function ConnectBrokerPage() {
               </span>
             </div>
 
-            <div className="mt-5 grid grid-cols-2 gap-3">
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={() => setConnected(true)}
@@ -109,7 +109,7 @@ export function ConnectBrokerPage() {
         <div className="lg:col-span-6 space-y-5">
           <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-5">
             <h3 className="text-base font-extrabold text-slate-900 mb-4">How It Works?</h3>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {[
                 { step: '1. Authorize', desc: 'Login to your Dhan account.', icon: Link2 },
                 { step: '2. Grant Access', desc: 'Allow trading access (API).', icon: ShieldCheck },

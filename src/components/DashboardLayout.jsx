@@ -43,7 +43,7 @@ export function DashboardLayout() {
   const isRootDashboard = location.pathname === '/dashboard';
 
   return (
-    <div className="min-h-screen bg-[#f4f9f6] flex flex-col lg:flex-row">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#f4f9f6] flex flex-col lg:flex-row">
       {/* Desktop Left Dark Emerald Sidebar (matching images 28-41) */}
       <aside className="hidden lg:flex lg:w-[250px] xl:w-[268px] shrink-0 flex-col justify-between sidebar-emerald-bg text-white sticky top-0 h-screen border-r border-emerald-500/15 overflow-hidden">
         <div className="p-5">
@@ -136,7 +136,7 @@ export function DashboardLayout() {
       </main>
 
       {/* Mobile Fixed Bottom Navigation Bar (matching images 27, 30, 31, 34, 36, 38, 40, 42) */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-emerald-900/10 px-2 py-2 shadow-[0_-8px_24px_rgba(4,57,26,0.06)]">
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-emerald-900/10 px-1.5 py-2 shadow-[0_-8px_24px_rgba(4,57,26,0.06)]">
         <div className="grid grid-cols-4 gap-1 max-w-md mx-auto">
           {MOBILE_TABS.map((tab) => {
             const active =
@@ -149,14 +149,14 @@ export function DashboardLayout() {
               <Link
                 key={tab.path}
                 to={tab.path}
-                className={`flex flex-col items-center justify-center py-2 rounded-2xl text-[11px] font-semibold transition-all ${
+                className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-[10px] sm:text-[11px] font-semibold transition-all min-w-0 ${
                   active
                     ? 'bg-emerald-50 text-emerald-700'
                     : 'text-slate-500 hover:text-emerald-700'
                 }`}
               >
-                <tab.icon className={`w-5 h-5 mb-0.5 ${active ? 'text-emerald-600' : ''}`} />
-                <span>{tab.label}</span>
+                <tab.icon className={`w-5 h-5 mb-0.5 shrink-0 ${active ? 'text-emerald-600' : ''}`} />
+                <span className="truncate w-full text-center leading-tight">{tab.label}</span>
               </Link>
             );
           })}

@@ -154,7 +154,7 @@ export function HowItWorksPage() {
                 </span>
               </div>
 
-              <div className="rounded-2xl bg-[#021209] border border-emerald-500/20 p-5 flex items-center justify-between">
+              <div className="rounded-2xl bg-[#021209] border border-emerald-500/20 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3.5">
                   <DhanBadge size="lg" />
                   <div>
@@ -310,7 +310,7 @@ export function HowItWorksPage() {
 
           {/* Lorven at a Glance Strip */}
           <ScrollReveal className="mt-10">
-            <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-6 grid grid-cols-2 lg:grid-cols-4 gap-6 items-center">
+            <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-center">
               <div className="flex items-center gap-3 font-extrabold text-slate-900">
                 <BarChart3 className="w-6 h-6 text-emerald-600" />
                 Lorven at a Glance

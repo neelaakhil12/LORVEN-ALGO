@@ -132,12 +132,12 @@ export function ProfilePage() {
                 { label: 'Mobile Number', val: '+91 70362 28278', icon: Phone },
                 { label: 'Date of Joining', val: 'Jan 10, 2026', icon: Calendar },
               ].map((row) => (
-                <div key={row.label} className="py-3 flex items-center justify-between gap-4">
+                <div key={row.label} className="py-3 flex flex-wrap items-center justify-between gap-2">
                   <span className="flex items-center gap-2.5 text-slate-500">
-                    <row.icon className="w-4 h-4 text-emerald-600" />
+                    <row.icon className="w-4 h-4 text-emerald-600 shrink-0" />
                     {row.label}
                   </span>
-                  <span className="font-bold text-slate-900">{row.val}</span>
+                  <span className="font-bold text-slate-900 break-all">{row.val}</span>
                 </div>
               ))}
             </div>
@@ -161,9 +161,9 @@ export function ProfilePage() {
                 <span className="text-slate-500">Plan</span>
                 <span className="font-bold text-slate-900">Pro Plan</span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex flex-wrap justify-between gap-2">
                 <span className="text-slate-500">Validity</span>
-                <span className="font-bold text-slate-900">Jan 10, 2026 – Jan 10, 2027</span>
+                <span className="font-bold text-slate-900 text-right">Jan 10, 2026 – Jan 10, 2027</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-slate-500">Auto Renewal</span>

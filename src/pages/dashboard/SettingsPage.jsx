@@ -180,7 +180,7 @@ export function SettingsPage() {
             <div className="text-sm font-extrabold text-slate-900">Appearance</div>
             <div className="text-xs text-slate-500">Choose your preferred theme.</div>
           </div>
-          <div className="inline-flex rounded-full bg-[#f1f8f3] p-1 border border-emerald-900/10">
+          <div className="inline-flex flex-wrap rounded-2xl sm:rounded-full bg-[#f1f8f3] p-1 border border-emerald-900/10">
             {[
               { id: 'Light', icon: Sun },
               { id: 'Dark', icon: Moon },
@@ -190,7 +190,7 @@ export function SettingsPage() {
                 key={t.id}
                 type="button"
                 onClick={() => setTheme(t.id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
+                className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
                   theme === t.id ? 'bg-emerald-700 text-white shadow' : 'text-slate-600'
                 }`}
               >

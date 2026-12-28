@@ -70,10 +70,15 @@ export function Navbar() {
           : 'bg-white border-b border-emerald-900/5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-[68px] sm:h-[72px] flex items-center justify-between gap-2 sm:gap-4">
         {/* Brand */}
         <Link to="/" className="shrink-0 focus:outline-none">
-          <BrandLogo />
+          <div className="sm:hidden">
+            <BrandLogo compact />
+          </div>
+          <div className="hidden sm:block">
+            <BrandLogo />
+          </div>
         </Link>
 
         {/* Desktop Nav */}
@@ -187,16 +192,16 @@ export function Navbar() {
         </nav>
 
         {/* Right Actions (Desktop + Mobile compact buttons matching mobile screenshot) */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <Link
             to="/login"
-            className="px-4 sm:px-5 py-2 rounded-full border border-emerald-700/35 text-xs sm:text-sm font-semibold text-emerald-900 hover:bg-emerald-50 transition-colors"
+            className="px-3 sm:px-5 py-1.5 sm:py-2 rounded-full border border-emerald-700/35 text-[11px] sm:text-sm font-semibold text-emerald-900 hover:bg-emerald-50 transition-colors whitespace-nowrap"
           >
             Login
           </Link>
           <Link
             to="/dashboard"
-            className="px-4 sm:px-5 py-2 rounded-full bg-gradient-to-r from-emerald-700 to-green-600 hover:from-emerald-800 hover:to-green-700 text-white text-xs sm:text-sm font-semibold shadow-md shadow-emerald-600/20 transition-all hover:shadow-lg"
+            className="px-3 sm:px-5 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-emerald-700 to-green-600 hover:from-emerald-800 hover:to-green-700 text-white text-[11px] sm:text-sm font-semibold shadow-md shadow-emerald-600/20 transition-all hover:shadow-lg whitespace-nowrap"
           >
             Get Started
           </Link>
@@ -204,10 +209,10 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="lg:hidden p-2 rounded-xl text-slate-800 hover:bg-emerald-50 transition-colors"
+            className="lg:hidden p-1.5 sm:p-2 rounded-xl text-slate-800 hover:bg-emerald-50 transition-colors shrink-0"
             aria-label="Toggle Menu"
           >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
           </button>
         </div>
       </div>

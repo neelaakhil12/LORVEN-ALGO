@@ -65,7 +65,7 @@ export function AnnouncementsPage() {
               transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
               src="/images/emerald-megaphone.jpg"
               alt="Announcements Megaphone"
-              className="w-64 h-52 mx-auto object-contain mix-blend-lighten rounded-2xl"
+              className="w-full max-w-[240px] h-52 mx-auto object-contain mix-blend-lighten rounded-2xl"
             />
           </div>
         </div>
@@ -183,7 +183,7 @@ export function AnnouncementsPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="px-4 py-2.5 rounded-full bg-white text-slate-900 text-sm min-w-[230px] focus:outline-none"
+                  className="w-full sm:w-auto sm:min-w-[230px] min-w-0 px-4 py-2.5 rounded-full bg-white text-slate-900 text-sm focus:outline-none"
                 />
                 <button
                   type="submit"

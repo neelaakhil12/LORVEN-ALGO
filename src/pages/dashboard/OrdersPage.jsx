@@ -66,13 +66,13 @@ export function OrdersPage() {
           { label: 'Failed', val: '14', icon: XCircle, bg: 'bg-rose-50 text-rose-600' },
           { label: 'Pending', val: '10', icon: Clock, bg: 'bg-violet-50 text-violet-700' },
         ].map((k) => (
-          <div key={k.label} className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-4 flex items-center gap-3">
-            <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${k.bg}`}>
-              <k.icon className="w-5 h-5" />
+          <div key={k.label} className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 ${k.bg}`}>
+              <k.icon className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <div>
-              <div className="text-[11px] font-semibold text-slate-500">{k.label}</div>
-              <div className="text-xl font-extrabold text-slate-900">{k.val}</div>
+            <div className="min-w-0">
+              <div className="text-[11px] font-semibold text-slate-500 truncate">{k.label}</div>
+              <div className="text-lg sm:text-xl font-extrabold text-slate-900">{k.val}</div>
             </div>
           </div>
         ))}

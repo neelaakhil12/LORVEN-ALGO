@@ -64,7 +64,7 @@ export function DashboardHome() {
                   key={tab}
                   type="button"
                   onClick={() => setRange(tab)}
-                  className={`px-3.5 py-1 rounded-full text-xs font-bold transition-all ${
+                  className={`px-2.5 sm:px-3.5 py-1 rounded-full text-xs font-bold transition-all ${
                     range === tab
                       ? 'bg-emerald-700 text-white shadow'
                       : 'text-slate-600 hover:text-emerald-700'
@@ -115,50 +115,50 @@ export function DashboardHome() {
         </div>
 
         {/* 4 KPI Tiles */}
-        <div className="xl:col-span-5 grid grid-cols-2 gap-4">
-          <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-4 flex flex-col justify-between">
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <Wallet className="w-5 h-5" />
+        <div className="xl:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
+          <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-3 sm:p-4 flex flex-col justify-between min-w-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <Wallet className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <div className="mt-3">
-              <div className="text-xs font-semibold text-slate-500">Today&apos;s P&amp;L</div>
-              <div className="text-xl font-extrabold text-emerald-700 mt-0.5">+₹18,420</div>
-              <span className="inline-block mt-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
+            <div className="mt-3 min-w-0">
+              <div className="text-[11px] sm:text-xs font-semibold text-slate-500">Today&apos;s P&amp;L</div>
+              <div className="text-base sm:text-xl font-extrabold text-emerald-700 mt-0.5 truncate">+₹18,420</div>
+              <span className="inline-block mt-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-emerald-700">
                 ↑ +2.86%
               </span>
             </div>
           </div>
 
-          <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-4 flex flex-col justify-between">
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <BarChart3 className="w-5 h-5" />
+          <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-3 sm:p-4 flex flex-col justify-between min-w-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <BarChart3 className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <div className="mt-3">
-              <div className="text-xs font-semibold text-slate-500">Total P&amp;L</div>
-              <div className="text-xl font-extrabold text-emerald-700 mt-0.5">+₹1,24,360</div>
-              <span className="inline-block mt-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
+            <div className="mt-3 min-w-0">
+              <div className="text-[11px] sm:text-xs font-semibold text-slate-500">Total P&amp;L</div>
+              <div className="text-base sm:text-xl font-extrabold text-emerald-700 mt-0.5 truncate">+₹1,24,360</div>
+              <span className="inline-block mt-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-emerald-700">
                 ↑ +12.40%
               </span>
             </div>
           </div>
 
-          <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-4 flex flex-col justify-between">
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <RefreshCw className="w-5 h-5" />
+          <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-3 sm:p-4 flex flex-col justify-between min-w-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <RefreshCw className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <div className="mt-3">
-              <div className="text-xs font-semibold text-slate-500">Total Trades</div>
-              <div className="text-2xl font-extrabold text-slate-900 mt-0.5">128</div>
+            <div className="mt-3 min-w-0">
+              <div className="text-[11px] sm:text-xs font-semibold text-slate-500">Total Trades</div>
+              <div className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">128</div>
             </div>
           </div>
 
-          <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-4 flex flex-col justify-between">
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <Trophy className="w-5 h-5" />
+          <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-3 sm:p-4 flex flex-col justify-between min-w-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <Trophy className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <div className="mt-3">
-              <div className="text-xs font-semibold text-slate-500">Win Rate</div>
-              <div className="text-2xl font-extrabold text-slate-900 mt-0.5">78.1%</div>
+            <div className="mt-3 min-w-0">
+              <div className="text-[11px] sm:text-xs font-semibold text-slate-500">Win Rate</div>
+              <div className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">78.1%</div>
             </div>
           </div>
         </div>

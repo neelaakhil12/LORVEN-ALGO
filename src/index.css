@@ -6,12 +6,20 @@
   html {
     scroll-behavior: smooth;
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    max-width: 100%;
+    overflow-x: clip;
   }
 
   body {
-    overflow-x: hidden;
+    max-width: 100%;
+    overflow-x: clip;
     background-color: #f6faf7;
     color: #0b1f14;
+  }
+
+  #root {
+    max-width: 100%;
+    overflow-x: clip;
   }
 }
 

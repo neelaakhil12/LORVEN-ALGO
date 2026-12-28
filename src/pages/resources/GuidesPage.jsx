@@ -113,7 +113,7 @@ export function GuidesPage() {
         <ScrollReveal>
           <h2 className="text-2xl font-extrabold text-slate-900 mb-5">Featured Guide</h2>
           <div className="rounded-3xl bg-white border border-emerald-900/10 shadow-card p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div className="lg:col-span-6 rounded-2xl hero-emerald-bg p-6 text-white flex items-center justify-between gap-4">
+            <div className="lg:col-span-6 rounded-2xl hero-emerald-bg p-5 sm:p-6 text-white flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
               <div>
                 <div className="text-[10px] font-bold tracking-widest uppercase text-emerald-300">
                   LORVEN ALGO TRADING

@@ -109,7 +109,7 @@ export function HomePage() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.08 }}
-                className="mt-5 text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08]"
+                className="mt-5 text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.1]"
               >
                 Trade Smarter with{' '}
                 <span className="bg-gradient-to-r from-emerald-300 via-green-400 to-emerald-400 bg-clip-text text-transparent">
@@ -155,7 +155,7 @@ export function HomePage() {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.32 }}
-                className="mt-8 pt-6 border-t border-emerald-500/20 grid grid-cols-3 gap-3 max-w-md"
+                className="mt-8 pt-6 border-t border-emerald-500/20 flex flex-wrap items-center gap-x-5 gap-y-3 max-w-md"
               >
                 <div className="flex items-center gap-2">
                   <Zap className="w-5 h-5 text-emerald-400 shrink-0" />

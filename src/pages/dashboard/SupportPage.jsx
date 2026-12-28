@@ -67,9 +67,9 @@ export function SupportPage() {
             Get help, raise a ticket or chat with our support team.
           </p>
         </div>
-        <div className="inline-flex items-center gap-2 rounded-full bg-white border border-emerald-900/10 px-4 py-2 text-xs font-bold text-slate-700 shadow-sm">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-          Support available • Mon–Sun, 9:00 AM – 9:00 PM (IST)
+        <div className="inline-flex items-center gap-2 rounded-2xl sm:rounded-full bg-white border border-emerald-900/10 px-3.5 py-2 text-[11px] sm:text-xs font-bold text-slate-700 shadow-sm max-w-full">
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+          <span>Support available • Mon–Sun, 9:00 AM – 9:00 PM (IST)</span>
         </div>
       </div>
 

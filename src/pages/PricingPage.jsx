@@ -102,11 +102,11 @@ export function PricingPage() {
             </p>
 
             {/* Monthly / Yearly Toggle */}
-            <div className="mt-6 inline-flex items-center rounded-full bg-white border border-emerald-900/10 p-1.5 shadow-sm">
+            <div className="mt-6 inline-flex max-w-full items-center rounded-full bg-white border border-emerald-900/10 p-1 sm:p-1.5 shadow-sm">
               <button
                 type="button"
                 onClick={() => setBilling('monthly')}
-                className={`px-6 py-2 rounded-full text-sm font-bold transition-all ${
+                className={`px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold transition-all ${
                   billing === 'monthly'
                     ? 'bg-emerald-700 text-white shadow'
                     : 'text-slate-600 hover:text-emerald-700'
@@ -117,7 +117,7 @@ export function PricingPage() {
               <button
                 type="button"
                 onClick={() => setBilling('yearly')}
-                className={`px-6 py-2 rounded-full text-sm font-bold transition-all flex items-center gap-2 ${
+                className={`px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 sm:gap-2 ${
                   billing === 'yearly'
                     ? 'bg-emerald-700 text-white shadow'
                     : 'text-slate-600 hover:text-emerald-700'
@@ -125,7 +125,7 @@ export function PricingPage() {
               >
                 Yearly
                 <span
-                  className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
+                  className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold whitespace-nowrap ${
                     billing === 'yearly'
                       ? 'bg-emerald-400 text-[#042411]'
                       : 'bg-emerald-100 text-emerald-800'
@@ -299,7 +299,7 @@ export function PricingPage() {
 
           {/* STATS STRIP */}
           <ScrollReveal className="mt-10">
-            <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-6 grid grid-cols-2 lg:grid-cols-4 gap-6 items-center">
+            <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-center">
               <div className="flex items-center gap-3 font-extrabold text-slate-900">
                 <BarChart3 className="w-6 h-6 text-emerald-600" /> LORVEN at a Glance
               </div>
