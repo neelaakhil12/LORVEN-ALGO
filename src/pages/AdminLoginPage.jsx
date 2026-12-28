@@ -1,36 +1,172 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
   BarChart3,
+  CheckCircle2,
   Crown,
   Eye,
   EyeOff,
   Layers,
   Lock,
+  LogOut,
   Mail,
   Settings,
   ShieldCheck,
+  TrendingUp,
   Users,
 } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
 import { EmeraldBullVisual } from '../components/TradingMockups';
 
+const ADMIN_USERS = [
+  { id: 'LOR102458', name: 'Sri Latha', plan: 'Pro Plan', broker: 'Dhan', status: 'Active', pnl: '+₹1,24,360' },
+  { id: 'LOR102461', name: 'Rahul Verma', plan: 'Premium Plan', broker: 'Dhan', status: 'Active', pnl: '+₹2,48,900' },
+  { id: 'LOR102464', name: 'Ananya Reddy', plan: 'Basic Plan', broker: 'Dhan', status: 'Active', pnl: '+₹42,150' },
+  { id: 'LOR102472', name: 'Karthik Nair', plan: 'Pro Plan', broker: 'Pending', status: 'Pending', pnl: '₹0' },
+];
+
 export function AdminLoginPage() {
-  const navigate = useNavigate();
   const [showPwd, setShowPwd] = useState(false);
+  const [authenticated, setAuthenticated] = useState(false);
+  const [activeSection, setActiveSection] = useState('Overview');
+
+  if (authenticated) {
+    return (
+      <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#f4f9f6] flex flex-col lg:flex-row">
+        {/* Admin Sidebar */}
+        <aside className="lg:w-64 shrink-0 sidebar-emerald-bg text-white p-5 flex flex-col justify-between border-r border-emerald-500/15">
+          <div>
+            <div className="flex items-center justify-between mb-6">
+              <BrandLogo dark compact />
+              <span className="rounded-full bg-emerald-400/20 border border-emerald-400/40 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-300">
+                ADMIN
+              </span>
+            </div>
+
+            <nav className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-1 gap-1.5">
+              {[
+                { label: 'Overview', icon: BarChart3 },
+                { label: 'Users', icon: Users },
+                { label: 'Strategies', icon: Layers },
+                { label: 'Settings', icon: Settings },
+              ].map((item) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => setActiveSection(item.label)}
+                  className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+                    activeSection === item.label
+                      ? 'bg-gradient-to-r from-emerald-400 to-green-400 text-[#042411] shadow'
+                      : 'text-emerald-100/80 hover:bg-emerald-500/15'
+                  }`}
+                >
+                  <item.icon className="w-4 h-4 shrink-0" />
+                  <span>{item.label}</span>
+                </button>
+              ))}
+            </nav>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setAuthenticated(false)}
+            className="mt-6 w-full inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-400/30 py-2.5 text-xs font-bold text-emerald-200 hover:bg-emerald-500/15"
+          >
+            <LogOut className="w-4 h-4" /> Sign Out
+          </button>
+        </aside>
+
+        {/* Admin Content */}
+        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 text-emerald-800 px-3 py-0.5 text-xs font-bold">
+                <Crown className="w-3.5 h-3.5" /> Admin Control Center
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+                {activeSection}
+              </h1>
+            </div>
+            <Link
+              to="/"
+              className="rounded-full border border-emerald-700/30 bg-white px-4 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-50"
+            >
+              Visit Main Site →
+            </Link>
+          </div>
+
+          {/* Admin KPIs */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { label: 'Active Subscribers', val: '642', icon: Users },
+              { label: 'Monthly Revenue', val: '₹14.8L', icon: TrendingUp },
+              { label: 'Live Strategies', val: '18', icon: Layers },
+              { label: 'System Uptime', val: '99.98%', icon: ShieldCheck },
+            ].map((k) => (
+              <div key={k.label} className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-4">
+                <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2">
+                  <k.icon className="w-5 h-5" />
+                </div>
+                <div className="text-xs font-semibold text-slate-500">{k.label}</div>
+                <div className="text-xl font-extrabold text-slate-900 mt-0.5">{k.val}</div>
+              </div>
+            ))}
+          </div>
+
+          {/* Subscribers Table */}
+          <div className="rounded-2xl bg-white border border-emerald-900/10 shadow-card p-5">
+            <h2 className="text-base font-extrabold text-slate-900 mb-4">Subscriber Management</h2>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[540px] text-left text-sm border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-100 text-xs text-slate-500 bg-[#f6faf7]">
+                    <th className="py-3 px-3">Client ID</th>
+                    <th className="py-3 px-3">Name</th>
+                    <th className="py-3 px-3">Plan</th>
+                    <th className="py-3 px-3">Broker</th>
+                    <th className="py-3 px-3">Total P&amp;L</th>
+                    <th className="py-3 px-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {ADMIN_USERS.map((u) => (
+                    <tr key={u.id} className="hover:bg-emerald-50/35">
+                      <td className="py-3 px-3 font-bold text-slate-900">{u.id}</td>
+                      <td className="py-3 px-3 font-semibold text-slate-800">{u.name}</td>
+                      <td className="py-3 px-3 text-slate-600">{u.plan}</td>
+                      <td className="py-3 px-3 text-slate-600">{u.broker}</td>
+                      <td className="py-3 px-3 font-extrabold text-emerald-700">{u.pnl}</td>
+                      <td className="py-3 px-3">
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                            u.status === 'Active'
+                              ? 'bg-emerald-50 text-emerald-700'
+                              : 'bg-amber-50 text-amber-700'
+                          }`}
+                        >
+                          <CheckCircle2 className="w-3 h-3" /> {u.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   return (
-    <div className="min-h-screen hero-emerald-bg text-white relative overflow-hidden flex flex-col">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip hero-emerald-bg text-white relative flex flex-col">
       <div className="absolute inset-0 trading-grid opacity-30 pointer-events-none" />
 
       <header className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         <Link to="/">
           <BrandLogo dark />
-        </Link>
-        <Link to="/login" className="text-xs font-bold text-emerald-300 hover:underline">
-          ← Back to User Login
         </Link>
       </header>
 
@@ -85,7 +221,7 @@ export function AdminLoginPage() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                navigate('/dashboard');
+                setAuthenticated(true);
               }}
               className="mt-6 space-y-4"
             >

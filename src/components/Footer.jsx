@@ -112,15 +112,6 @@ export function Footer() {
                   𝕏
                 </a>
               </div>
-
-              <div className="mt-6">
-                <Link
-                  to="/admin-login"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-300/75 hover:text-emerald-300 transition-colors"
-                >
-                  Admin Portal Access →
-                </Link>
-              </div>
             </div>
           </div>
         </ScrollReveal>

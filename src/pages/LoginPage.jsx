@@ -46,10 +46,10 @@ export function LoginPage() {
           <Link to="/about" className="hover:text-emerald-300">About Us</Link>
         </div>
         <Link
-          to="/admin-login"
-          className="rounded-full border border-emerald-400/35 px-4 py-1.5 text-xs font-bold text-emerald-300 hover:bg-emerald-500/15"
+          to="/pricing"
+          className="rounded-full bg-gradient-to-r from-emerald-400 to-green-400 px-4 py-1.5 text-xs font-bold text-[#042411] hover:from-emerald-300 hover:to-green-300"
         >
-          Admin Portal
+          Get Started
         </Link>
       </header>
 

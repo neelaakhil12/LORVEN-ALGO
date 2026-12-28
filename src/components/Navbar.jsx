@@ -291,11 +291,8 @@ export function Navbar() {
                 About Us
               </Link>
 
-              <div className="pt-2 border-t border-slate-100 flex items-center justify-between px-2">
-                <Link to="/admin-login" className="text-xs font-semibold text-emerald-700 hover:underline">
-                  Admin Portal →
-                </Link>
-                <Link to="/dashboard" className="text-xs font-semibold text-slate-500 hover:text-emerald-700">
+              <div className="pt-2 border-t border-slate-100 flex items-center justify-end px-2">
+                <Link to="/dashboard" className="text-xs font-semibold text-emerald-700 hover:underline">
                   Live Dashboard Demo →
                 </Link>
               </div>

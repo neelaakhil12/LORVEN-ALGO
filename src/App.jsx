@@ -45,7 +45,7 @@ export default function App() {
 
         {/* Auth Routes */}
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/admin-login" element={<AdminLoginPage />} />
+        <Route path="/admin" element={<AdminLoginPage />} />
 
         {/* Authenticated User Dashboard Routes */}
         <Route path="/dashboard" element={<DashboardLayout />}>
