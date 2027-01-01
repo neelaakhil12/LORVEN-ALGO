@@ -56,12 +56,12 @@ async function readBody(req) {
   });
 }
 
-async function fetchDhanV2(endpoint, accessToken, clientId) {
+async function fetchDhanV2(endpoint, accessToken) {
   const headers = {
     'access-token': accessToken,
+    'Content-Type': 'application/json',
     Accept: 'application/json',
   };
-  if (clientId) headers['client-id'] = clientId;
 
   const r = await fetch(`https://api.dhan.co/v2${endpoint}`, { headers });
   const text = await r.text();
@@ -194,6 +194,70 @@ export function dhanApiPlugin() {
             });
           }
 
+          // 3b. Direct Connect using 24-hour DhanHQ Access Token (JWT)
+          if (urlPath === '/api/dhan/connect-token' && req.method === 'POST') {
+            const { accessToken, clientId } = await readBody(req);
+            if (!accessToken || !String(accessToken).trim()) {
+              return sendJson(res, 400, { error: 'Dhan Access Token is required.' });
+            }
+
+            const cleanToken = String(accessToken).replace(/\s+/g, '');
+            let extractedClientId = String(clientId || '').trim();
+            let expiryTime = '';
+
+            // Decode JWT payload safely to extract dhanClientId & exp
+            try {
+              const parts = cleanToken.split('.');
+              if (parts.length >= 2) {
+                const payload = JSON.parse(
+                  Buffer.from(parts[1].replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf-8')
+                );
+                if (!extractedClientId && payload.dhanClientId) {
+                  extractedClientId = String(payload.dhanClientId);
+                }
+                if (payload.exp) {
+                  expiryTime = new Date(payload.exp * 1000).toISOString();
+                }
+              }
+            } catch {
+              // ignore non-JWT format
+            }
+
+            // Validate token live against DhanHQ v2 /profile or /fundlimit
+            const profileCheck = await fetchDhanV2('/profile', cleanToken);
+            const fundsCheck = await fetchDhanV2('/fundlimit', cleanToken);
+
+            if (!profileCheck.ok && !fundsCheck.ok) {
+              return sendJson(res, 401, {
+                error:
+                  profileCheck.data?.errorMessage ||
+                  fundsCheck.data?.errorMessage ||
+                  'Invalid or expired Dhan Access Token.',
+              });
+            }
+
+            const resolvedClientId =
+              profileCheck.data?.dhanClientId ||
+              fundsCheck.data?.dhanClientId ||
+              extractedClientId;
+
+            dhanSession = {
+              accessToken: cleanToken,
+              dhanClientId: resolvedClientId || '',
+              dhanClientName: profileCheck.data?.dhanClientName || 'Dhan Trader',
+              expiryTime: profileCheck.data?.tokenValidity || expiryTime,
+            };
+
+            return sendJson(res, 200, {
+              connected: true,
+              dhanClientId: dhanSession.dhanClientId
+                ? `******${dhanSession.dhanClientId.slice(-4)}`
+                : '',
+              dhanClientName: dhanSession.dhanClientName,
+              expiryTime: dhanSession.expiryTime,
+            });
+          }
+
           // 4. Fetch live account data (Profile, Funds, Positions, Holdings, Orders)
           if (urlPath === '/api/dhan/account-summary' && req.method === 'GET') {
             if (!dhanSession.accessToken) {
@@ -201,11 +265,11 @@ export function dhanApiPlugin() {
             }
 
             const [profile, funds, positions, holdings, orders] = await Promise.all([
-              fetchDhanV2('/profile', dhanSession.accessToken, dhanSession.dhanClientId),
-              fetchDhanV2('/fundlimit', dhanSession.accessToken, dhanSession.dhanClientId),
-              fetchDhanV2('/positions', dhanSession.accessToken, dhanSession.dhanClientId),
-              fetchDhanV2('/holdings', dhanSession.accessToken, dhanSession.dhanClientId),
-              fetchDhanV2('/orders', dhanSession.accessToken, dhanSession.dhanClientId),
+              fetchDhanV2('/profile', dhanSession.accessToken),
+              fetchDhanV2('/fundlimit', dhanSession.accessToken),
+              fetchDhanV2('/positions', dhanSession.accessToken),
+              fetchDhanV2('/holdings', dhanSession.accessToken),
+              fetchDhanV2('/orders', dhanSession.accessToken),
             ]);
 
             return sendJson(res, 200, {

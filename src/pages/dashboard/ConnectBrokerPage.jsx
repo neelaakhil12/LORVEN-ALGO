@@ -32,6 +32,8 @@ export function ConnectBrokerPage() {
   const [clientId, setClientId] = useState('');
   const [consentInfo, setConsentInfo] = useState(null);
   const [tokenId, setTokenId] = useState('');
+  const [directToken, setDirectToken] = useState('');
+  const [authMode, setAuthMode] = useState('token');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [showFlow, setShowFlow] = useState(false);
@@ -92,6 +94,32 @@ export function ConnectBrokerPage() {
       }
     } catch {
       setError('Failed to verify tokenId with DhanHQ.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleConnectDirectToken = async (e) => {
+    e.preventDefault();
+    if (!directToken.trim()) return;
+    setError('');
+    setLoading(true);
+    try {
+      const res = await fetch('/api/dhan/connect-token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ accessToken: directToken.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || 'Invalid or expired Dhan Access Token.');
+      } else {
+        setDirectToken('');
+        setShowFlow(false);
+        await loadStatus();
+      }
+    } catch {
+      setError('Unable to reach local Dhan proxy server.');
     } finally {
       setLoading(false);
     }
@@ -253,68 +281,125 @@ export function ConnectBrokerPage() {
                   </div>
                 )}
 
-                {/* Step 1: Enter Client ID */}
-                <form onSubmit={handleGenerateConsent} className="space-y-2.5">
-                  <label className="block text-xs font-extrabold text-slate-800">
-                    Step 1: Enter Your Dhan Client ID
-                  </label>
-                  <div className="flex flex-col sm:flex-row gap-2">
-                    <input
-                      type="text"
+                {/* Auth Mode Switcher: Direct 24h Access Token vs OAuth Consent */}
+                <div className="inline-flex rounded-full bg-white p-1 border border-emerald-200 text-xs font-bold">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAuthMode('token');
+                      setError('');
+                    }}
+                    className={`px-3.5 py-1.5 rounded-full transition-all ${
+                      authMode === 'token' ? 'bg-emerald-700 text-white shadow' : 'text-slate-600'
+                    }`}
+                  >
+                    Direct Access Token
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAuthMode('oauth');
+                      setError('');
+                    }}
+                    className={`px-3.5 py-1.5 rounded-full transition-all ${
+                      authMode === 'oauth' ? 'bg-emerald-700 text-white shadow' : 'text-slate-600'
+                    }`}
+                  >
+                    OAuth (Client ID)
+                  </button>
+                </div>
+
+                {authMode === 'token' ? (
+                  <form onSubmit={handleConnectDirectToken} className="space-y-2.5">
+                    <label className="block text-xs font-extrabold text-slate-800">
+                      Paste Your 24-Hour Dhan Access Token (JWT)
+                    </label>
+                    <textarea
+                      rows={3}
                       required
-                      value={clientId}
-                      onChange={(e) => setClientId(e.target.value)}
-                      placeholder="e.g. 1100123456"
-                      className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-emerald-700"
+                      value={directToken}
+                      onChange={(e) => setDirectToken(e.target.value)}
+                      placeholder="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9..."
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-xs font-mono focus:outline-none focus:border-emerald-700"
                     />
                     <button
                       type="submit"
                       disabled={loading}
-                      className="rounded-xl bg-emerald-700 hover:bg-emerald-800 px-4 py-2.5 text-xs font-bold text-white inline-flex items-center justify-center gap-1.5 disabled:opacity-60 shrink-0"
+                      className="w-full rounded-xl bg-emerald-700 hover:bg-emerald-800 py-2.5 text-xs sm:text-sm font-bold text-white inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
                     >
-                      {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Generate Consent'}
+                      {loading ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        'Connect Instantly & Fetch Live Data'
+                      )}
                     </button>
-                  </div>
-                </form>
-
-                {/* Step 2: Open Dhan Login & Paste tokenId */}
-                {consentInfo && (
-                  <div className="pt-3 border-t border-emerald-200 space-y-3">
-                    <div className="text-xs font-extrabold text-emerald-900">
-                      Step 2: Complete Login on Official Dhan Portal
-                    </div>
-                    <a
-                      href={consentInfo.loginUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="w-full rounded-xl bg-gradient-to-r from-emerald-600 to-green-600 py-2.5 px-4 text-xs sm:text-sm font-bold text-white inline-flex items-center justify-center gap-2 shadow"
-                    >
-                      Open Dhan OAuth Login <ExternalLink className="w-4 h-4" />
-                    </a>
-
-                    <div className="space-y-2">
-                      <label className="block text-xs font-bold text-slate-700">
-                        Step 3: Paste <code>tokenId</code> from Redirect URL
+                  </form>
+                ) : (
+                  <>
+                    {/* Step 1: Enter Client ID */}
+                    <form onSubmit={handleGenerateConsent} className="space-y-2.5">
+                      <label className="block text-xs font-extrabold text-slate-800">
+                        Step 1: Enter Your Dhan Client ID
                       </label>
                       <div className="flex flex-col sm:flex-row gap-2">
                         <input
                           type="text"
-                          value={tokenId}
-                          onChange={(e) => setTokenId(e.target.value)}
-                          placeholder="Paste tokenId here..."
-                          className="flex-1 min-w-0 px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm"
+                          required
+                          value={clientId}
+                          onChange={(e) => setClientId(e.target.value)}
+                          placeholder="e.g. 1104038237"
+                          className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-emerald-700"
                         />
                         <button
-                          type="button"
-                          onClick={() => handleConsumeConsent()}
-                          disabled={loading || !tokenId.trim()}
-                          className="rounded-xl bg-slate-900 hover:bg-slate-800 px-4 py-2 text-xs font-bold text-white disabled:opacity-50 shrink-0"
+                          type="submit"
+                          disabled={loading}
+                          className="rounded-xl bg-emerald-700 hover:bg-emerald-800 px-4 py-2.5 text-xs font-bold text-white inline-flex items-center justify-center gap-1.5 disabled:opacity-60 shrink-0"
                         >
-                          Verify &amp; Connect
+                          {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Generate Consent'}
                         </button>
                       </div>
-                    </div>
-                  </div>
+                    </form>
+
+                    {/* Step 2: Open Dhan Login & Paste tokenId */}
+                    {consentInfo && (
+                      <div className="pt-3 border-t border-emerald-200 space-y-3">
+                        <div className="text-xs font-extrabold text-emerald-900">
+                          Step 2: Complete Login on Official Dhan Portal
+                        </div>
+                        <a
+                          href={consentInfo.loginUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="w-full rounded-xl bg-gradient-to-r from-emerald-600 to-green-600 py-2.5 px-4 text-xs sm:text-sm font-bold text-white inline-flex items-center justify-center gap-2 shadow"
+                        >
+                          Open Dhan OAuth Login <ExternalLink className="w-4 h-4" />
+                        </a>
+
+                        <div className="space-y-2">
+                          <label className="block text-xs font-bold text-slate-700">
+                            Step 3: Paste <code>tokenId</code> from Redirect URL
+                          </label>
+                          <div className="flex flex-col sm:flex-row gap-2">
+                            <input
+                              type="text"
+                              value={tokenId}
+                              onChange={(e) => setTokenId(e.target.value)}
+                              placeholder="Paste tokenId here..."
+                              className="flex-1 min-w-0 px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => handleConsumeConsent()}
+                              disabled={loading || !tokenId.trim()}
+                              className="rounded-xl bg-slate-900 hover:bg-slate-800 px-4 py-2 text-xs font-bold text-white disabled:opacity-50 shrink-0"
+                            >
+                              Verify &amp; Connect
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </>
                 )}
               </div>
             )}
