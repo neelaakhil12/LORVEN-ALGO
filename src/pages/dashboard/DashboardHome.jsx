@@ -29,10 +29,25 @@ import {
 import { DhanBadge } from '../../components/BrandLogo';
 import { AnimatedCandlesticks, ScrollReveal } from '../../components/MotionPrimitives';
 import { DASHBOARD_PNL_SERIES } from '../../data/mockData';
+import { useDhan } from '../../context/DhanContext';
 
 export function DashboardHome() {
   const [range, setRange] = useState('Today');
+  const { status, summary, availableBalance, livePnl, fetchSummary } = useDhan();
   const chartData = DASHBOARD_PNL_SERIES[range];
+
+  const displayName = status.connected && status.dhanClientName ? status.dhanClientName : 'Sri Latha';
+  const displayClientId = status.connected && status.dhanClientId ? status.dhanClientId : '******4216';
+  const todayPnlDisplay =
+    status.connected && livePnl !== null
+      ? `${livePnl >= 0 ? '+' : '-'}₹${Math.abs(livePnl).toLocaleString('en-IN')}`
+      : '+₹18,420';
+  const fundsDisplay =
+    status.connected && availableBalance !== null
+      ? `₹${Number(availableBalance).toLocaleString('en-IN')}`
+      : '+₹1,24,360';
+  const tradesCount =
+    status.connected && Array.isArray(summary?.orders) ? summary.orders.length : 128;
 
   return (
     <div className="space-y-5 sm:space-y-6">
@@ -43,12 +58,36 @@ export function DashboardHome() {
         className="relative rounded-2xl hero-emerald-bg text-white p-5 sm:p-7 overflow-hidden border border-emerald-500/20 shadow-lg"
       >
         <AnimatedCandlesticks className="absolute right-0 top-0 w-72 opacity-55" />
-        <div className="relative z-10">
-          <div className="text-xs sm:text-sm font-semibold text-emerald-300">Welcome Back,</div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold mt-0.5">Sri Latha 👋</h1>
-          <p className="text-xs sm:text-sm text-emerald-100/80 mt-1">
-            Here&apos;s your trading overview.
-          </p>
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div className="text-xs sm:text-sm font-semibold text-emerald-300">Welcome Back,</div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold mt-0.5">{displayName} 👋</h1>
+            <p className="text-xs sm:text-sm text-emerald-100/80 mt-1">
+              {status.connected
+                ? 'Synced live with your DhanHQ v2 trading account.'
+                : "Here's your trading overview."}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-950/75 border border-emerald-400/35 px-3 py-1 text-[11px] font-bold text-emerald-200">
+              <span
+                className={`w-2 h-2 rounded-full ${
+                  status.connected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
+                }`}
+              />
+              {status.connected ? 'Live Dhan Sync' : 'API Ready • Demo Mode'}
+            </span>
+            {status.connected && (
+              <button
+                type="button"
+                onClick={fetchSummary}
+                className="rounded-full bg-emerald-400/20 hover:bg-emerald-400/30 border border-emerald-400/40 px-3 py-1 text-[11px] font-bold text-white"
+              >
+                Refresh
+              </button>
+            )}
+          </div>
         </div>
       </motion.div>
 
@@ -124,7 +163,7 @@ export function DashboardHome() {
                   Today&apos;s P&amp;L
                 </div>
                 <div className="text-base sm:text-xl font-extrabold text-emerald-700 mt-0.5 truncate">
-                  +₹18,420
+                  {todayPnlDisplay}
                 </div>
                 <span className="inline-block mt-1 rounded-full bg-emerald-100/80 px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-emerald-800">
                   ↑ +2.86%
@@ -137,9 +176,11 @@ export function DashboardHome() {
                 <BarChart3 className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div className="mt-2.5 min-w-0">
-                <div className="text-[11px] sm:text-xs font-semibold text-slate-500">Total P&amp;L</div>
+                <div className="text-[11px] sm:text-xs font-semibold text-slate-500">
+                  {status.connected ? 'Available Balance' : 'Total P&L'}
+                </div>
                 <div className="text-base sm:text-xl font-extrabold text-emerald-700 mt-0.5 truncate">
-                  +₹1,24,360
+                  {fundsDisplay}
                 </div>
                 <span className="inline-block mt-1 rounded-full bg-emerald-100/80 px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-emerald-800">
                   ↑ +12.40%
@@ -153,7 +194,9 @@ export function DashboardHome() {
               </div>
               <div className="mt-2.5 min-w-0">
                 <div className="text-[11px] sm:text-xs font-semibold text-slate-500">Total Trades</div>
-                <div className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">128</div>
+                <div className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+                  {tradesCount}
+                </div>
               </div>
             </div>
 
@@ -222,7 +265,7 @@ export function DashboardHome() {
               <DhanBadge size="md" />
               <div>
                 <div className="text-base font-extrabold text-slate-900">Dhan</div>
-                <div className="text-xs text-slate-500">Client ID: ******4216</div>
+                <div className="text-xs text-slate-500">Client ID: {displayClientId}</div>
               </div>
             </div>
 

@@ -32,6 +32,7 @@ import {
   UserSquare2,
 } from 'lucide-react';
 import { AnimatedCandlesticks } from '../../components/MotionPrimitives';
+import { useDhan } from '../../context/DhanContext';
 
 const PROFILE_TABS = [
   { id: 'Overview', mobileLabel: 'Overview', desktopLabel: 'Overview', icon: User },
@@ -57,9 +58,13 @@ const ACTION_ITEMS = [
 ];
 
 export function ProfilePage() {
+  const { status } = useDhan();
   const [activeTab, setActiveTab] = useState('Overview');
   const [autoRenew, setAutoRenew] = useState(true);
   const [copied, setCopied] = useState(false);
+
+  const profileName = status.connected && status.dhanClientName ? status.dhanClientName : 'Sri Latha';
+  const profileClientId = status.connected && status.dhanClientId ? status.dhanClientId : 'LOR102458';
 
   const copyId = () => {
     navigator.clipboard?.writeText('LOR102458');
@@ -124,7 +129,7 @@ export function ProfilePage() {
 
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <h2 className="text-xl sm:text-2xl font-extrabold truncate">Sri Latha</h2>
+                <h2 className="text-xl sm:text-2xl font-extrabold truncate">{profileName}</h2>
                 <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400 shrink-0 fill-emerald-500/20" />
               </div>
               <div className="mt-1 flex items-center gap-1.5 text-xs sm:text-sm text-emerald-100/85">
@@ -137,7 +142,7 @@ export function ProfilePage() {
                 className="mt-1 inline-flex items-center gap-1.5 text-xs sm:text-sm text-emerald-100/90 hover:text-white"
               >
                 <Calendar className="w-3.5 h-3.5 text-emerald-300 shrink-0 lg:hidden" />
-                <span>Client ID: LOR102458</span>
+                <span>Client ID: {profileClientId}</span>
                 {copied ? (
                   <Check className="w-3.5 h-3.5 text-emerald-400" />
                 ) : (

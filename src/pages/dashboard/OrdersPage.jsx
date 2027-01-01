@@ -13,6 +13,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { ORDERS_DATA } from '../../data/mockData';
+import { useDhan } from '../../context/DhanContext';
 
 const STATUS_TABS = [
   { label: 'All Orders', count: 248, key: 'All' },
@@ -30,14 +31,38 @@ const STATUS_STYLE = {
 };
 
 export function OrdersPage() {
+  const { status, summary } = useDhan();
   const [statusTab, setStatusTab] = useState('All');
   const [strategyFilter, setStrategyFilter] = useState('All');
   const [typeFilter, setTypeFilter] = useState('All');
   const [search, setSearch] = useState('');
 
-  const strategies = ['All', ...Array.from(new Set(ORDERS_DATA.map((o) => o.strategy)))];
+  const liveOrders =
+    status.connected && Array.isArray(summary?.orders) && summary.orders.length > 0
+      ? summary.orders.map((o, idx) => ({
+          id: `#${o.orderId || idx + 1}`,
+          strategy: o.correlationId || 'Dhan Live',
+          symbol: o.tradingSymbol || o.securityId || 'N/A',
+          type: o.transactionType === 'SELL' ? 'Sell' : 'Buy',
+          qty: o.quantity || 0,
+          entry: o.price ? `₹${Number(o.price).toFixed(2)}` : 'Market',
+          exit: '—',
+          pnl: '—',
+          status:
+            o.orderStatus === 'TRADED'
+              ? 'Completed'
+              : o.orderStatus === 'PENDING' || o.orderStatus === 'TRANSIT'
+              ? 'Pending'
+              : o.orderStatus === 'REJECTED' || o.orderStatus === 'CANCELLED'
+              ? 'Failed'
+              : 'Running',
+          date: o.createTime || 'Today',
+        }))
+      : ORDERS_DATA;
 
-  const filtered = ORDERS_DATA.filter((o) => {
+  const strategies = ['All', ...Array.from(new Set(liveOrders.map((o) => o.strategy)))];
+
+  const filtered = liveOrders.filter((o) => {
     const matchStatus = statusTab === 'All' || o.status === statusTab;
     const matchStrategy = strategyFilter === 'All' || o.strategy === strategyFilter;
     const matchType = typeFilter === 'All' || o.type === typeFilter;

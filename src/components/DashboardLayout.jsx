@@ -7,12 +7,14 @@ import {
   Headphones,
   Home,
   Link2,
+  LogOut,
   Receipt,
   Settings,
   User,
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { EmeraldBullVisual } from './TradingMockups';
+import { useDhan } from '../context/DhanContext';
 
 const SIDEBAR_ITEMS = [
   { label: 'Dashboard', path: '/dashboard', icon: Home },
@@ -35,30 +37,36 @@ const MOBILE_TABS = [
 export function DashboardLayout() {
   const location = useLocation();
   const navigate = useNavigate();
+  const { disconnect } = useDhan();
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [location.pathname]);
+
+  const handleLogout = async () => {
+    await disconnect();
+    navigate('/login');
+  };
 
   const isRootDashboard = location.pathname === '/dashboard';
 
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#f4f9f6] flex flex-col lg:flex-row">
       {/* Desktop Left Dark Emerald Sidebar (matching images 28-41) */}
-      <aside className="hidden lg:flex lg:w-[250px] xl:w-[268px] shrink-0 flex-col justify-between sidebar-emerald-bg text-white sticky top-0 h-screen border-r border-emerald-500/15 overflow-hidden">
+      <aside className="hidden lg:flex lg:w-[250px] xl:w-[268px] shrink-0 flex-col justify-between sidebar-emerald-bg text-white sticky top-0 h-screen border-r border-emerald-500/15 overflow-y-auto">
         <div className="p-5">
-          <Link to="/" className="inline-block mb-7 px-2">
+          <Link to="/" className="inline-block mb-6 px-2">
             <BrandLogo dark />
           </Link>
 
-          <nav className="space-y-1.5">
+          <nav className="space-y-1">
             {SIDEBAR_ITEMS.slice(0, 5).map((item) => {
               const active = location.pathname === item.path;
               return (
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
+                  className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
                     active
                       ? 'bg-gradient-to-r from-emerald-400 to-green-400 text-[#042411] shadow-lg shadow-emerald-500/25'
                       : 'text-emerald-100/80 hover:bg-emerald-500/15 hover:text-white'
@@ -70,7 +78,7 @@ export function DashboardLayout() {
               );
             })}
 
-            <div className="my-4 border-t border-emerald-500/15" />
+            <div className="my-3.5 border-t border-emerald-500/15" />
 
             {SIDEBAR_ITEMS.slice(5).map((item) => {
               const active = location.pathname === item.path;
@@ -78,7 +86,7 @@ export function DashboardLayout() {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
+                  className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
                     active
                       ? 'bg-gradient-to-r from-emerald-400 to-green-400 text-[#042411] shadow-lg shadow-emerald-500/25'
                       : 'text-emerald-100/80 hover:bg-emerald-500/15 hover:text-white'
@@ -89,12 +97,22 @@ export function DashboardLayout() {
                 </Link>
               );
             })}
+
+            {/* Logout Button */}
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-rose-300 hover:bg-rose-500/15 hover:text-rose-200 transition-all mt-2"
+            >
+              <LogOut className="w-4 h-4 shrink-0" />
+              <span>Logout</span>
+            </button>
           </nav>
         </div>
 
         {/* Signature Emerald Bull at bottom of sidebar */}
         <div className="px-4 pb-3 pointer-events-none">
-          <EmeraldBullVisual className="w-44 h-36 mx-auto opacity-95" />
+          <EmeraldBullVisual className="w-40 h-32 mx-auto opacity-95" />
         </div>
       </aside>
 
@@ -119,13 +137,15 @@ export function DashboardLayout() {
           <BrandLogo compact />
         </Link>
 
-        <Link
-          to="/dashboard/settings"
-          className="w-9 h-9 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center"
-          aria-label="Settings"
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="w-9 h-9 rounded-full bg-rose-50 text-rose-600 hover:bg-rose-100 flex items-center justify-center"
+          aria-label="Logout"
+          title="Logout"
         >
-          <Settings className="w-4 h-4" />
-        </Link>
+          <LogOut className="w-4 h-4" />
+        </button>
       </header>
 
       {/* Main Content Area */}
